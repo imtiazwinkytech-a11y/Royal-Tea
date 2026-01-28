@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Leaf | Steeping Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tea-green: #3a5a40;
+            --leaf-bright: #a3b18a;
+            --cream: #fefae0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f1411;
+            color: #fefae0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* GIF Background Layer */
+        .bg-gif {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://64.media.tumblr.com/8618f1bf5497ac02fa9a70419ba6eabc/tumblr_opydh0eUbW1vomjnuo1_500.gif');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+            z-index: -2;
+            filter: grayscale(40%) contrast(110%);
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(15, 20, 17, 0.4) 0%, rgba(15, 20, 17, 0.98) 100%);
+            z-index: -1;
+        }
+
+        /* Animations */
+        @keyframes leafFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        @keyframes steam {
+            0% { transform: translateY(0) scaleX(1); opacity: 0; }
+            15% { opacity: 0.6; }
+            50% { transform: translateY(-20px) scaleX(1.2); opacity: 0.3; }
+            100% { transform: translateY(-40px) scaleX(1.5); opacity: 0; }
+        }
+
+        .steam-line {
+            animation: steam 3s infinite ease-out;
+            stroke-dasharray: 10;
+        }
+
+        .steam-2 { animation-delay: 1s; }
+
+        /* Advanced Packet Focus Point */
+        .product-stage {
+            position: relative;
+            background: radial-gradient(50% 50% at 50% 50%, rgba(163, 177, 138, 0.08) 0%, transparent 100%);
+            border-radius: 40px;
+            padding: 6rem 2rem;
+        }
+
+        .packet-perspective {
+            perspective: 2000px;
+            width: 320px;
+            height: 460px;
+            margin: 0 auto;
+        }
+
+        .packet-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .packet-perspective:hover .packet-inner {
+            transform: rotateY(15deg) rotateX(5deg);
+        }
+
+        .packet-perspective.is-flipped .packet-inner {
+            transform: rotateY(180deg);
+        }
+
+        .packet-side {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 4px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.9);
+            border: 1px solid rgba(163, 177, 138, 0.15);
+            overflow: hidden;
+        }
+
+        .packet-front {
+            background: linear-gradient(165deg, #1a241e 0%, #0a0d0b 100%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            padding: 3rem;
+        }
+
+        .packet-back {
+            background: #0a0d0b;
+            transform: rotateY(180deg);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .foil-shimmer {
+            position: absolute;
+            top: 0; left: -100%; width: 300%; height: 100%;
+            background: linear-gradient(
+                90deg, 
+                transparent 0%, 
+                rgba(163, 177, 138, 0.05) 45%, 
+                rgba(163, 177, 138, 0.12) 50%, 
+                rgba(163, 177, 138, 0.05) 55%, 
+                transparent 100%
+            );
+            transform: skewX(-20deg);
+            transition: 0.8s;
+            pointer-events: none;
+        }
+
+        .packet-perspective:hover .foil-shimmer {
+            left: 100%;
+        }
+
+        .packet-seal {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 40px;
+            background: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(163, 177, 138, 0.1) 2px, rgba(163, 177, 138, 0.1) 4px);
+            border-bottom: 1px solid rgba(163, 177, 138, 0.2);
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 2rem;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--leaf-bright);
+            box-shadow: 0 0 10px var(--leaf-bright);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .toast {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #3a5a40;
+            color: #fefae0;
+            padding: 12px 24px;
+            border-radius: 99px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+
+        .nav-link {
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover { color: var(--leaf-bright); }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="bg-gif"></div>
+    <div class="ambient-glow"></div>
+
+    <!-- Minimal Header Navigation -->
+    <nav class="fixed top-0 w-full z-50 p-8 flex justify-between items-center bg-gradient-to-b from-[#0f1411] to-transparent">
+        <div class="brand-font text-xl tracking-tighter"> <img width="40" height="40" src="img/logo.png" alt=""></div>
+        <div class="hidden md:flex gap-12">
+            <a href="#" class="nav-link">Collection</a>
+            <a href="#" class="nav-link">Origin</a>
+            <a href="#" class="nav-link">Journal</a>
+        </div>
+        <button class="nav-link border border-white/10 px-4 py-1 rounded-full">Reserve</button>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 pt-32 pb-16">
+        
+        <!-- TOP SECTION: Editorial Split -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-40">
+            <!-- Left: Hero Branding -->
+            <div class="text-left">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-[1px] bg-[#a3b18a]/40"></div>
+                    <span class="text-[10px] uppercase tracking-[0.5em] text-[#a3b18a] font-bold">Est. 2026</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl brand-font leading-tight mb-8">
+                    The Silent <br>
+                    <span class="italic text-[#a3b18a]">Garden.</span>
+                </h1>
+                <p class="text-lg text-gray-400 max-w-md leading-relaxed font-light mb-12">
+                    A limited series of high-altitude teas, curated for the moments of profound stillness. Origin-verified, hand-plucked, and withered by moon-cycle.
+                </p>
+                <div class="flex gap-8">
+                    <div class="text-left">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Upcoming Lot</p>
+                        <p class="text-sm">GL-26-004 Highland Mist</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Enlarged Animation Focus -->
+            <div class="relative flex justify-center py-12 bg-white/5 rounded-[40px] border border-white/5 overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-tr from-[#a3b18a]/5 to-transparent"></div>
+                <svg width="340" height="240" viewBox="0 0 240 180" fill="none" class="relative z-10">
+                    <g id="picking">
+                        <path d="M20 140C20 140 50 100 90 100" stroke="#3a5a40" stroke-width="2.5" stroke-linecap="round"/>
+                        <path class="leaf" d="M85 100C85 100 110 75 130 100C110 125 85 100 85 100Z" fill="#a3b18a" style="animation: leafFloat 4s infinite ease-in-out">
+                            <animateTransform attributeName="transform" type="translate" from="0 0" to="60 35" dur="4s" repeatCount="indefinite" />
+                        </path>
+                    </g>
+                    <g id="cup">
+                        <path d="M130 110H210C210 110 210 150 170 150C130 150 130 110 130 110Z" fill="none" stroke="#fefae0" stroke-width="3"/>
+                        <path d="M210 115C225 115 230 130 210 135" stroke="#fefae0" stroke-width="3" stroke-linecap="round"/>
+                        <path class="steam-line steam-1" d="M160 90C160 90 165 75 160 60" stroke="#fefae0" stroke-opacity="0.4" stroke-width="2"/>
+                        <path class="steam-line steam-2" d="M180 95C180 95 185 80 180 65" stroke="#fefae0" stroke-opacity="0.4" stroke-width="2"/>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- MIDDLE SECTION: The Focus Stage (Packet) -->
+        <section class="product-stage mb-40 text-center">
+            <div class="mb-16">
+                <span class="text-[9px] uppercase tracking-[0.6em] text-gray-500 mb-4 block">Physical Inquiry</span>
+                <h2 class="text-4xl brand-font italic">Handle with Intention</h2>
+            </div>
+
+            <div id="packet" class="packet-perspective" onclick="this.classList.toggle('is-flipped')">
+                <div class="packet-inner">
+                    <!-- Front -->
+                    <div class="packet-side packet-front text-left">
+                        <div class="packet-seal"></div>
+                        <div class="foil-shimmer"></div>
+                        
+                        <div class="mt-12 mb-auto">
+                            <p class="text-[10px] tracking-[0.5em] text-[#a3b18a] uppercase font-bold mb-4">Batch Reserve</p>
+                            <h3 class="text-5xl brand-font mb-2">Highland Mist</h3>
+                            <p class="text-xs text-gray-500 tracking-widest uppercase">Specialty Oolong &bull; First Flush</p>
+                        </div>
+
+                        <div class="flex justify-between items-end border-t border-white/5 pt-8">
+                            <div>
+                                <p class="text-[9px] text-gray-600 uppercase tracking-widest">Quantity</p>
+                                <p class="text-sm font-light">50g Reserve</p>
+                            </div>
+                            <div class="w-10 h-10 border border-white/10 flex items-center justify-center opacity-30">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke-width="1"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="packet-side packet-back text-left">
+                        <div class="flex justify-between items-center mb-8">
+                            <span class="text-[10px] uppercase tracking-[0.3em] text-[#a3b18a] font-bold">Provenance</span>
+                            <span class="text-[9px] text-gray-600">ID: GL-26-004</span>
+                        </div>
+
+                        <p class="text-[11px] text-gray-400 leading-relaxed italic mb-8">
+                            Harvested in the Darjeeling heights during the lunar transition. Withered in cool air to preserve the rare orchid-honey finish.
+                        </p>
+
+                        <div class="data-grid">
+                            <div>
+                                <p class="text-[8px] uppercase text-gray-600 tracking-widest mb-1">Elevation</p>
+                                <p class="text-xs font-semibold">1,850m ASL</p>
+                            </div>
+                            <div>
+                                <p class="text-[8px] uppercase text-gray-600 tracking-widest mb-1">Processing</p>
+                                <p class="text-xs font-semibold">Sun Withered</p>
+                            </div>
+                            <div>
+                                <p class="text-[8px] uppercase text-gray-600 tracking-widest mb-1">Temp</p>
+                                <p class="text-xs font-semibold">185°F</p>
+                            </div>
+                            <div>
+                                <p class="text-[8px] uppercase text-gray-600 tracking-widest mb-1">Lot Size</p>
+                                <p class="text-xs font-semibold">120 Units</p>
+                            </div>
+                        </div>
+
+                        <button onclick="event.stopPropagation(); showToast('Private tasting link sent.')" class="mt-auto w-full border border-[#a3b18a]/40 text-[#a3b18a] text-[10px] uppercase tracking-widest py-4 hover:bg-[#a3b18a] hover:text-[#0f1411] transition-all bg-white/5">
+                            Verify Certificate
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-gray-600 text-[10px] uppercase tracking-[0.4em] flex items-center justify-center gap-6">
+                <span class="w-12 h-px bg-white/5"></span>
+                Flip to Inspect
+                <span class="w-12 h-px bg-white/5"></span>
+            </div>
+        </section>
+
+        <!-- BOTTOM SECTION: Modern Invitation -->
+        <div class="glass-panel p-16 max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12 border-white/5">
+            <div class="md:w-1/2 text-left">
+                <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.4em] text-[#a3b18a] font-semibold mb-4">
+                    <span class="progress-dot"></span> The Registry
+                </span>
+                <h3 class="text-3xl brand-font mb-4">Join the Silent Harvest</h3>
+                <p class="text-sm text-gray-500 leading-relaxed">
+                    Registry members receive notification 24 hours prior to public release. Limited to 500 patrons globally.
+                </p>
+            </div>
+            <div class="md:w-1/2 w-full">
+                <form id="notifyForm" class="flex flex-col gap-4">
+                    <input 
+                        type="email" 
+                        required 
+                        placeholder="Email for invitation..." 
+                        class="bg-white/5 border border-white/10 rounded-lg px-6 py-4 text-white placeholder-gray-600 focus:outline-none focus:border-[#a3b18a]/50 transition-all text-sm"
+                    >
+                    <button 
+                        type="submit" 
+                        class="bg-[#a3b18a] text-[#0f1411] font-bold py-4 rounded-lg transition-all duration-300 uppercase text-[10px] tracking-[0.3em]"
+                    >
+                        Request Access
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="mt-40 pt-12 border-t border-white/5 flex flex-col items-center opacity-40">
+            <div class="flex gap-12 mb-8">
+                <a href="#" class="nav-link">Imprint</a>
+                <a href="#" class="nav-link">Privacy</a>
+                <a href="#" class="nav-link">Terms</a>
+            </div>
+            <p class="text-[10px] text-gray-500 uppercase tracking-[0.5em]">
+                &copy; 2026 Garden Leaf Tea Co. &bull; Origin Uncompromised
+            </p>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast">
+        Request logged in the ledger.
+    </div>
+
+    <script>
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (message) toast.innerText = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+                if (message) toast.innerText = "Request logged in the ledger.";
+            }, 3000);
+        }
+
+        document.getElementById('notifyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast("Invitation sent to queue.");
+            this.querySelector('input').value = '';
+        });
+    </script>
+</body>
+</html>

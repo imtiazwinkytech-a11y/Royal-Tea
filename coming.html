@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Tea | D2C Premium North Bengal Blend</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --royal-teal: #1a7a8c;
+            --royal-dark: #0d4d59;
+            --gold-accent: #d4af37;
+            --tea-green: #4f772d;
+        }
+         html {
+    overscroll-behavior-y: none;
+              }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a1f24;
+            color: #f0f9fa;
+            overflow-x: hidden;
+            position: relative;
+              /* Performance optimization for scrolling */
+            -webkit-font-smoothing: antialiased;
+        }
+/* Custom Royal Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a1f24;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a3a40;
+            border-radius: 10px;
+            border: 2px solid #0a1f24;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-accent);
+        }
+        /* Under Construction Banner */
+        .construction-banner {
+            scroll-behavior: smooth;
+            position: fixed;
+            top: 50%;
+            right: -140px;
+            transform: translateY(-50%) rotate(-90deg);
+            background: #d4af37;
+            color: #000;
+            padding: 10px 40px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 2px solid #000;
+        }
+
+        .construction-banner::before, .construction-banner::after {
+            content: "";
+            width: 20px;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                #000,
+                #000 5px,
+                #d4af37 5px,
+                #d4af37 10px
+            );
+            position: absolute;
+            top: 0;
+        }
+        .construction-banner::before { left: 0; }
+        .construction-banner::after { right: 0; }
+
+        /* Background Layer with Tea Garden Feel */
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(10, 31, 36, 0.8) 0%, #0a1f24 100%),
+                        url('img/product/Royal\ Tea\ 01.png');
+            background-size:cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: -2;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 30%, rgba(26, 122, 140, 0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        /* Floating Leaves Animation */
+        .leaf {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.6;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+        }
+
+        @keyframes floatLeaf {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(110vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Interactive Packet Styling */
+        .packet-perspective {
+            perspective: 2000px;
+            width: 320px;
+            height: 450px;
+            margin: 0 auto;
+        }
+
+        .packet-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .packet-perspective:hover .packet-inner {
+            transform: rotateY(15deg) rotateX(5deg);
+        }
+
+        .packet-perspective.is-flipped .packet-inner {
+            transform: rotateY(180deg);
+        }
+
+        .packet-side {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        .packet-front {
+            background-color: var(--royal-teal);
+            background-image: linear-gradient(165deg, var(--royal-teal) 0%, var(--royal-dark) 100%);
+            z-index: 2;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .packet-back {
+            background: var(--royal-dark);
+            transform: rotateY(180deg);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Logo Area (The Master Placeholder) */
+        .logo-placeholder {
+            background: white;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            margin: 2rem auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 5;
+            border: 3px solid var(--gold-accent);
+        }
+
+        /* Symbolic Icons Styling */
+        .symbol-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .symbol-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-5px);
+            border-color: var(--gold-accent);
+        }
+
+        .packet-landscape {
+            height: 160px;
+            width: 100%;
+            margin-top: auto;
+            background: linear-gradient(rgba(0, 0, 0, 0.781), rgba(0, 0, 0, 0.692)), url('https://i.makeagif.com/media/11-10-2017/IRtMAD.gif');
+            background-size: cover;
+            position: relative;
+            border-top: 4px solid var(--gold-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cup-container {
+            position: relative;
+            width: 80px;
+            height: 60px;
+            margin-bottom: -10px;
+        }
+
+        .steam {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .steam span {
+            width: 4px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.767);
+            border-radius: 50%;
+            animation: rise 2s infinite linear;
+            filter: blur(2px);
+        }
+
+        .steam span:nth-child(2) { animation-delay: 0.5s; }
+        .steam span:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scaleX(1); opacity: 0; }
+            50% { transform: translateY(-15px) scaleX(2); opacity: 0.6; }
+            100% { transform: translateY(-30px) scaleX(3); opacity: 0; }
+        }
+
+        .shimmer {
+            position: absolute;
+            top: 0; left: -100%; width: 200%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transform: skewX(-20deg);
+            transition: 0.7s;
+        }
+
+        .packet-perspective:hover .shimmer {
+            left: 100%;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold-accent);
+            box-shadow: 0 0 10px var(--gold-accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .toast {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--royal-teal);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 99px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="bg-overlay"></div>
+    <div class="ambient-glow"></div>
+    <div id="leaf-container"></div>
+
+    <!-- Under Construction Sidebar -->
+    <div class="construction-banner">
+        Website Under Construction
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 p-8 flex justify-between items-center px-12 bg-gradient-to-b from-[#0a1f24] to-transparent">
+        <div class="flex items-center gap-6">
+            <div class="brand-font text-2xl tracking-widest text-white">
+              <img width="35" src="img/logo.png" alt="">
+             
+            </div>
+            <div class="h-4 w-px bg-white/20"></div>
+            <span class="text-[9px] uppercase tracking-[0.3em] text-[#d4af37] flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#d4af37] animate-pulse"></span>
+               This Site Is Under Development
+            </span>
+        </div>
+        <div class="hidden md:flex gap-8 text-[10px] uppercase tracking-[0.3em] font-bold text-gray-400">
+            <a href="#" class="hover:text-white transition-colors">Standard in every <span href="#" class="hover:text-white transition-colors text-[#d4af37]">Cup</span></a>
+            <!-- <a href="#" class="hover:text-white transition-colors">Our Origin</a> -->
+            
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 pt-32 pb-16">
+        
+        <!-- Hero Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+            <div class="text-left">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-[1px] bg-[#d4af37]"></div>
+                    <span class="text-[10px] uppercase tracking-[0.5em] text-[#d4af37] font-bold">A Direct-to-Consumer Brand</span>
+                </div>
+                <h1 class="text-6xl md:text-7xl brand-font leading-tight mb-8">
+                    Farm to Cup. <br>
+                    <span class="italic text-[#d4af37]">Royal Heritage.</span>
+                </h1>
+                <p class="text-lg text-gray-300 max-w-md leading-relaxed font-light mb-12">
+                    Experience the unadulterated strength of North Bengal. We cut out the middleman to bring the garden's finest directly to your doorstep.
+                </p>
+                
+                <!-- D2C Symbols -->
+                <div class="grid grid-cols-3 gap-4 mb-12">
+                    <div class="symbol-card p-4 rounded-xl text-center">
+                        <svg class="w-6 h-6 mx-auto mb-2 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <p class="text-[8px] uppercase tracking-wider text-gray-400">100% Origin</p>
+                    </div>
+                    <div class="symbol-card p-4 rounded-xl text-center">
+                        <svg class="w-6 h-6 mx-auto mb-2 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p class="text-[8px] uppercase tracking-wider text-gray-400">Fresh Batch</p>
+                    </div>
+                    <div class="symbol-card p-4 rounded-xl text-center">
+                        <svg class="w-6 h-6 mx-auto mb-2 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <p class="text-[8px] uppercase tracking-wider text-gray-400">Pure CTC</p>
+                    </div>
+                </div>
+
+                <div class="inline-flex items-center gap-6 px-6 py-3 border border-white/10 rounded-full bg-white/5">
+                    <span class="text-xs uppercase tracking-widest text-gray-400">Direct Delivery:</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#d4af37]">Nationwide</span>
+                </div>
+            </div>
+
+            <!-- Interactive Packet -->
+            <div class="relative py-12">
+                <div class="packet-perspective" onclick="this.classList.toggle('is-flipped')">
+                    <div class="packet-inner">
+                        <!-- Front of Packet -->
+                        <div class="packet-side packet-front flex flex-col items-center">
+                            <div class="w-full h-5 bg-black/30 mb-2 border-b border-white/10"></div> <!-- Seal Top -->
+                            <div class="shimmer"></div>
+                            
+                            <!-- LOGO PLACEHOLDER -->
+                            <div class="logo-placeholder">
+                                <div class="text-center">
+                                    <div class="w-8 h-8 mx-auto mb-1 border-2 border-dashed border-[#1a7a8c] rounded flex items-center justify-center opacity-30">
+                                        <span class="text-[6px] text-[#1a7a8c]"><img width="100" src="img/product/Royal Tea 01.png" alt=""></span>
+                                    </div>
+                                    <p class="text-[6px] font-black text-gray-800 uppercase leading-none">Best Blend</p>
+                                    <h4 class="text-[#1a7a8c] font-black text-xl leading-none tracking-tighter">Royal</h4>
+                                    <h4 class="text-[#4f772d] font-bold text-xl leading-none italic">Tea</h4>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center px-4 mt-4">
+                                <div class="h-px w-16 bg-white/30 mx-auto mb-3"></div>
+                                <h3 class="text-white text-xs font-bold tracking-[0.3em] uppercase mb-1">Premium Black Tea</h3>
+                                <p class="text-[10px] tracking-[0.1em] text-white/60">Net Weight: 800g</p>
+                            </div>
+
+                            <!-- SYMBOLS ON PACKET -->
+                            <div class="flex gap-4 mt-6">
+                                <div class="w-6 h-6 border border-white/20 rounded-full flex items-center justify-center">
+                                    <span class="text-[8px] text-white font-bold italic">B</span>
+                                </div>
+                                <div class="w-6 h-6 border border-white/20 rounded-full flex items-center justify-center">
+                                    <span class="text-[8px] text-white font-bold">100</span>
+                                </div>
+                            </div>
+
+                            <div class="packet-landscape">
+                                <div class="cup-container">
+                                    <div class="steam">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                    <svg viewBox="0 0 100 60" class="w-full h-full fill-white drop-shadow-xl">
+                                        <path d="M20 10 Q 20 0 30 0 L 70 0 Q 80 0 80 10 L 75 50 Q 75 60 65 60 L 35 60 Q 25 60 25 50 Z" />
+                                        <path d="M80 15 Q 95 15 95 30 Q 95 45 80 45" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" />
+                                        <rect x="20" y="55" width="60" height="5" rx="2" fill="rgba(255,255,255,0.8)" />
+                                    </svg>
+                                </div>
+                                <div class="absolute bottom-4 right-4 bg-white/10 px-2 py-1 rounded text-[8px] border border-white/20 uppercase tracking-widest">
+                                    North Bengal
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Back of Packet -->
+                        <div class="packet-side packet-back text-left">
+                            <div class="mb-6 pb-4 border-b border-white/10">
+                                <h5 class="text-[#d4af37] text-xs font-bold uppercase tracking-widest mb-2">D2C Quality Commitment</h5>
+                                <p class="text-[10px] text-gray-400 leading-relaxed">
+                                    This packet represents a shorter supply chain. From the lush valleys of North Bengal to your kitchen, our tea is untouched by middleman warehouses.
+                                </p>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4 mb-auto">
+                                <div class="p-3 bg-white/5 rounded-lg border border-white/5">
+                                    <p class="text-[8px] text-gray-500 uppercase mb-1">Batch Code</p>
+                                    <p class="text-[11px] font-semibold text-[#d4af37]">RT-NB-2026</p>
+                                </div>
+                                <div class="p-3 bg-white/5 rounded-lg border border-white/5">
+                                    <p class="text-[8px] text-gray-500 uppercase mb-1">Tasting Note</p>
+                                    <p class="text-[11px] font-semibold">Strong & Malty</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-8 pt-4 border-t border-white/10 flex flex-col items-center">
+                                <div class="w-16 h-16 border-2 border-dashed border-white/10 rounded flex items-center justify-center mb-2">
+                                    <span class="text-[8px] text-gray-500">QR CODE</span>
+                                </div>
+                                <p class="text-[8px] text-gray-500 uppercase tracking-widest">Scan to Verify Authenticity</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter / Early Access -->
+        <div class="bg-white/5 backdrop-blur-md p-12 max-w-4xl mx-auto rounded-3xl border border-white/10 flex flex-col md:flex-row items-center gap-12 relative overflow-hidden">
+            <div class="md:w-1/2 relative z-10">
+                <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.4em] text-[#d4af37] font-semibold mb-4">
+                    <span class="progress-dot"></span>Waitlist
+                </span>
+                <h3 class="text-3xl brand-font mb-4">Get the First Batch</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Royal Tea is a digital-first D2C experience. Subscribe for exclusive early access to our limited first batch of the season.
+                </p>
+            </div>
+            <div class="md:w-1/2 w-full relative z-10">
+                <form id="notifyForm" class="flex flex-col gap-4">
+                    <input 
+                        type="email" 
+                        required 
+                        placeholder="Your email address..." 
+                        class="bg-black/20 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-gray-600 focus:outline-none focus:border-[#d4af37] transition-all text-sm"
+                    >
+                    <button 
+                        type="submit" 
+                        class="bg-[#d4af37] hover:bg-[#c19b2e] text-black font-black py-4 rounded-xl transition-all duration-300 uppercase text-[10px] tracking-[0.3em] shadow-lg shadow-[#d4af37]/20"
+                    >
+                        Secure Early Access
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="mt-32 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 opacity-40">
+            <p class="text-[10px] text-gray-500 uppercase tracking-[0.5em]">
+                &copy; 2026 Garden Leaf | All Rights Reserved
+            </p>
+            <div class="flex gap-6">
+                <div class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center">
+                 <i class="fab fa-facebook-f"></i>
+                </div>
+                <div class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center">
+                  <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast">
+        Registration successful!
+    </div>
+
+    <script>
+        // Create Floating Leaves
+        function createLeaf() {
+            const container = document.getElementById('leaf-container');
+            const leaf = document.createElement('div');
+            leaf.className = 'leaf';
+            
+            const size = Math.random() * 20 + 10;
+            const startX = Math.random() * window.innerWidth;
+            const duration = Math.random() * 5 + 7;
+            const delay = Math.random() * 5;
+
+            leaf.style.left = `${startX}px`;
+            leaf.style.width = `${size}px`;
+            leaf.style.height = `${size * 0.7}px`;
+            leaf.style.animation = `floatLeaf ${duration}s linear ${delay}s infinite`;
+            
+            leaf.innerHTML = `
+                <svg viewBox="0 0 100 100" fill="var(--tea-green)">
+                    <path d="M50 0 C 80 20 100 50 100 80 C 100 90 90 100 80 100 C 50 100 20 80 0 50 C 0 20 20 0 50 0 Z" />
+                </svg>
+            `;
+
+            container.appendChild(leaf);
+        }
+
+        // Initialize background leaves
+        for(let i = 0; i < 12; i++) {
+            createLeaf();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (message) toast.innerText = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        document.getElementById('notifyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast("Welcome to the Royal tea family.");
+            this.querySelector('input').value = '';
+        });
+    </script>
+</body>
+</html>
